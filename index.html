@@ -1,0 +1,1656 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evian Power Solutions | Plantas Eléctricas sin Gasolina para Cuba</title>
+    <meta name="description" content="¿Cansado de apagones? Plantas eléctricas silenciosas sin gasolina. Entrega inmediata en La Habana. ¡La solución definitiva contra apagones!">
+    
+    <!-- Fuente optimizada -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ===== ESTILOS PRINCIPALES ===== */
+        :root {
+            --primary: #0057b8; /* Azul Evian */
+            --primary-dark: #004494;
+            --secondary: #00a651; /* Verde energía */
+            --accent: #ff6b00;
+            --light: #f8fafc;
+            --dark: #1a1a1a;
+            --gray: #6b7280;
+            --border: #e5e7eb;
+            --shadow: 0 4px 6px rgba(0, 87, 184, 0.1);
+            --radius: 10px;
+            --transition: all 0.3s ease;
+        }
+
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body { 
+            font-family: 'Inter', sans-serif; 
+            color: var(--dark);
+            background: linear-gradient(135deg, #f8fafc 0%, #eef2ff 100%);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            overflow-x: hidden;
+        }
+        
+        .container { 
+            max-width: 1200px; 
+            margin: 0 auto; 
+            padding: 0 1.5rem; 
+        }
+        
+        /* ===== LOGO EVIAN ===== */
+        .evian-header-logo {
+            max-width: 180px;
+            margin: 0 auto 1rem;
+        }
+        
+        .evian-header-logo img {
+            width: 100%;
+            height: auto;
+            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+            transition: var(--transition);
+        }
+        
+        .evian-header-logo img:hover {
+            transform: scale(1.05);
+        }
+        
+        /* ===== HEADER CON MARCA EVIAN ===== */
+        .header { 
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 3rem 1rem 2.5rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100"><path fill="rgba(255,255,255,0.05)" d="M0,0 L100,0 L100,100 Z"/><path fill="rgba(255,255,255,0.03)" d="M0,100 L100,0 L100,100 Z"/></svg>');
+        }
+        
+        .evian-brand { 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-bottom: 0.5rem; 
+            position: relative;
+            z-index: 1;
+        }
+        
+        .evian-brand .bolt { 
+            font-size: 2.2rem; 
+            animation: pulse 2s infinite;
+        }
+        
+        .evian-brand h1 { 
+            font-size: 1.8rem; 
+            font-weight: 700; 
+            letter-spacing: -0.5px;
+            line-height: 1.2;
+        }
+        
+        .evian-tagline { 
+            color: rgba(255, 255, 255, 0.9); 
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 1;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .urgency-badge {
+            display: inline-block;
+            background: var(--accent);
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 30px;
+            font-weight: 600;
+            margin: 1rem 0;
+            animation: float 3s ease-in-out infinite;
+            position: relative;
+            z-index: 1;
+            font-size: 0.9rem;
+        }
+        
+        @keyframes pulse { 
+            0%, 100% { transform: scale(1); } 
+            50% { transform: scale(1.1); } 
+        }
+        
+        @keyframes float { 
+            0%, 100% { transform: translateY(0); } 
+            50% { transform: translateY(-5px); } 
+        }
+        
+        /* ===== MENSAJES DE VENTA CARISMÁTICOS ===== */
+        .sales-message {
+            background: white;
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            margin: 1.5rem auto;
+            border-left: 4px solid var(--secondary);
+            box-shadow: var(--shadow);
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+        }
+        
+        .sales-message h3 { 
+            color: var(--primary); 
+            margin-bottom: 0.5rem; 
+            font-size: 1.3rem;
+        }
+        
+        .sales-message p { 
+            color: var(--gray); 
+            font-size: 1rem;
+        }
+        
+        /* ===== FAQ - DUDAS FRECUENTES ===== */
+        .faq-section {
+            background: white;
+            border-radius: var(--radius);
+            padding: 2rem;
+            margin: 2rem auto;
+            box-shadow: var(--shadow);
+            max-width: 900px;
+        }
+        
+        .faq-item {
+            border-bottom: 1px solid var(--border);
+            padding: 1rem 0;
+        }
+        
+        .faq-item:last-child { 
+            border-bottom: none; 
+        }
+        
+        .faq-question { 
+            font-weight: 600; 
+            color: var(--primary);
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            cursor: pointer;
+            font-size: 1.05rem;
+            transition: color 0.2s ease;
+        }
+        
+        .faq-question:hover {
+            color: var(--primary-dark);
+        }
+        
+        .faq-answer { 
+            color: var(--gray); 
+            margin-top: 0.75rem;
+            padding-left: 2rem;
+            display: none;
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+        
+        .faq-answer.show { 
+            display: block; 
+        }
+        
+        /* ===== GRID DE PRODUCTOS RESPONSIVE ===== */
+        .products-section {
+            padding: 2rem 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 1.9rem;
+            color: var(--primary);
+            margin: 1.5rem 0 0.75rem;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+        
+        .section-subtitle {
+            text-align: center;
+            color: var(--gray);
+            margin-bottom: 2.5rem;
+            font-size: 1.05rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.75rem;
+            margin: 2rem 0;
+        }
+        
+        .product-card {
+            background: white;
+            border-radius: var(--radius);
+            overflow: hidden;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        
+        .product-card:hover { 
+            transform: translateY(-8px); 
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15); 
+            border-color: var(--primary);
+        }
+        
+        .product-badge {
+            position: absolute;
+            top: 0.75rem;
+            left: 0.75rem;
+            background: var(--accent);
+            color: white;
+            padding: 0.35rem 0.9rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            z-index: 3;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        
+        .product-image {
+            height: 220px;
+            background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            padding: 1.5rem;
+        }
+        
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            transition: transform 0.5s ease;
+            border-radius: 4px;
+        }
+        
+        .product-card:hover .product-image img {
+            transform: scale(1.08);
+        }
+        
+        .product-content { 
+            padding: 1.5rem; 
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .product-title { 
+            font-size: 1.25rem; 
+            font-weight: 700; 
+            margin-bottom: 0.75rem; 
+            color: var(--dark);
+            line-height: 1.3;
+        }
+        
+        .product-description {
+            color: var(--gray); 
+            font-size: 0.9rem; 
+            margin-bottom: 1rem;
+            line-height: 1.5;
+            flex-grow: 1;
+        }
+        
+        .product-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin: 1rem 0;
+        }
+        
+        .feature-tag {
+            background: #e0f2fe;
+            color: var(--primary);
+            padding: 0.35rem 0.75rem;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+        
+        .product-price {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--secondary);
+            margin: 1rem 0;
+            display: flex;
+            align-items: baseline;
+        }
+        
+        .product-price small {
+            font-size: 0.9rem;
+            color: var(--gray);
+            margin-left: 0.25rem;
+            font-weight: 500;
+        }
+        
+        .product-button {
+            display: block;
+            width: 100%;
+            padding: 1rem;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: center;
+            text-decoration: none;
+            font-size: 0.95rem;
+            margin-top: 0.5rem;
+        }
+        
+        .product-button:hover { 
+            background: var(--primary-dark); 
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 87, 184, 0.2);
+        }
+        
+        /* ===== CALCULADORA MEJORADA - AHORA CON TODOS LOS MODELOS ===== */
+        .calculator-section {
+            padding: 2.5rem 0;
+        }
+        
+        .calculator-container {
+            background: white;
+            border-radius: var(--radius);
+            padding: 2rem;
+            margin: 2rem auto;
+            box-shadow: var(--shadow);
+            max-width: 1100px;
+        }
+        
+        .calc-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2.5rem;
+        }
+        
+        @media (min-width: 992px) { 
+            .calc-grid { 
+                grid-template-columns: 1fr 1fr; 
+            } 
+        }
+        
+        .selected-devices-container {
+            background: #f8fafc;
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            margin: 1.25rem 0;
+            min-height: 140px;
+            border: 2px dashed var(--border);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            align-content: flex-start;
+        }
+        
+        .device-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 0.6rem 1rem;
+            font-size: 0.85rem;
+            max-width: 100%;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+        
+        .device-tag-count {
+            background: var(--primary);
+            color: white;
+            padding: 0.1rem 0.5rem;
+            border-radius: 10px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        
+        .device-tag-remove {
+            background: #fee2e2;
+            color: #dc2626;
+            border: none;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: background 0.2s ease;
+        }
+        
+        .device-tag-remove:hover {
+            background: #fecaca;
+        }
+        
+        .results-panel {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            border-radius: var(--radius);
+            padding: 1.75rem;
+            max-height: 500px;
+            overflow-y: auto;
+        }
+        
+        .results-panel::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        .results-panel::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 4px;
+        }
+        
+        .results-panel::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+        }
+        
+        .result-item { 
+            display: flex; 
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.9rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+        }
+        
+        .result-item:last-child { 
+            border-bottom: none; 
+        }
+        
+        .result-value { 
+            font-weight: 700; 
+            color: #ffd700; 
+            font-size: 1.05rem;
+        }
+        
+        /* ===== BOTÓN WHATSAPP ===== */
+        .whatsapp-button {
+            position: fixed;
+            bottom: 1.5rem;
+            right: 1.5rem;
+            width: 60px;
+            height: 60px;
+            background: #25D366;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+            z-index: 1000;
+            transition: var(--transition);
+        }
+        
+        .whatsapp-button:hover { 
+            transform: scale(1.12); 
+            background: #128C7E;
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+        }
+        
+        /* ===== FOOTER ===== */
+        .footer {
+            background: var(--dark);
+            color: white;
+            padding: 3rem 1rem 2rem;
+            margin-top: 4rem;
+            text-align: center;
+        }
+        
+        .footer-logo { 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            gap: 0.75rem;
+            margin-bottom: 1.25rem; 
+        }
+        
+        .footer-logo img {
+            max-width: 160px;
+            height: auto;
+            opacity: 0.9;
+        }
+        
+        .footer-contact { 
+            margin: 1.75rem 0; 
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .footer-contact p { 
+            color: #cbd5e1; 
+            margin: 0.75rem 0; 
+            font-size: 0.95rem;
+        }
+        
+        .copyright { 
+            color: #94a3b8; 
+            font-size: 0.9rem; 
+            margin-top: 2rem;
+            line-height: 1.5;
+        }
+        
+        /* ===== ESTILOS PARA LOS BOTONES DE DISPOSITIVOS ===== */
+        .devices-grid-container {
+            margin: 1.5rem 0;
+        }
+        
+        .devices-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 1rem;
+        }
+        
+        .device-option {
+            padding: 1rem;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            background: white;
+            font-size: 0.9rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100px;
+        }
+        
+        .device-option:hover {
+            border-color: var(--primary);
+            background: #f8fafc;
+            transform: translateY(-2px);
+        }
+        
+        .device-option.selected {
+            border-color: var(--primary);
+            background: #e0f2fe;
+            color: var(--primary);
+        }
+        
+        .device-option strong {
+            font-size: 0.85rem;
+            margin-top: 0.5rem;
+            line-height: 1.3;
+        }
+        
+        .device-option small {
+            font-size: 0.8rem;
+            color: var(--gray);
+            margin-top: 0.25rem;
+        }
+        
+        /* ===== CTA FINAL ===== */
+        .final-cta {
+            text-align: center;
+            margin: 3rem auto;
+            padding: 3rem 2rem;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            border-radius: var(--radius);
+            max-width: 900px;
+        }
+        
+        .final-cta h2 {
+            font-size: 1.9rem;
+            margin-bottom: 1.25rem;
+            font-weight: 700;
+        }
+        
+        .final-cta p {
+            margin-bottom: 2rem;
+            opacity: 0.95;
+            font-size: 1.05rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            max-width: 450px;
+            margin: 0 auto;
+        }
+        
+        .cta-features {
+            margin-top: 2rem;
+            padding: 1.25rem;
+            background: rgba(255, 255, 255, 0.12);
+            border-radius: 8px;
+        }
+        
+        .cta-features p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            margin-bottom: 0;
+        }
+        
+        /* ===== CLASES PARA IMÁGENES DE CARGA PERESOSA ===== */
+        .lazy-img {
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+        
+        .lazy-img.loaded {
+            opacity: 1;
+        }
+        
+        /* ===== MEJORAS RESPONSIVE ===== */
+        @media (max-width: 1200px) {
+            .container {
+                padding: 0 1.25rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header { 
+                padding: 2.5rem 1rem 2rem; 
+            }
+            
+            .evian-brand h1 { 
+                font-size: 1.6rem; 
+            }
+            
+            .evian-tagline {
+                font-size: 1rem;
+                padding: 0 0.5rem;
+            }
+            
+            .section-title {
+                font-size: 1.7rem;
+                padding: 0 0.5rem;
+            }
+            
+            .section-subtitle {
+                font-size: 0.95rem;
+                padding: 0 0.5rem;
+            }
+            
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+                gap: 1.5rem;
+                padding: 0 0.5rem;
+            }
+            
+            .product-image {
+                height: 200px;
+            }
+            
+            .calculator-container {
+                padding: 1.5rem;
+            }
+            
+            .calc-grid {
+                gap: 2rem;
+            }
+            
+            .devices-grid {
+                grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+            }
+            
+            .whatsapp-button { 
+                bottom: 1rem; 
+                right: 1rem; 
+                width: 55px; 
+                height: 55px; 
+            }
+            
+            .results-panel { 
+                max-height: 450px; 
+            }
+            
+            .final-cta {
+                padding: 2.5rem 1.5rem;
+                margin: 2.5rem 1rem;
+            }
+            
+            .final-cta h2 {
+                font-size: 1.7rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .container {
+                padding: 0 1rem;
+            }
+            
+            .evian-brand {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            
+            .evian-brand h1 { 
+                font-size: 1.4rem; 
+                text-align: center;
+            }
+            
+            .products-grid {
+                grid-template-columns: 1fr;
+                max-width: 350px;
+                margin-left: auto;
+                margin-right: auto;
+            }
+            
+            .sales-message,
+            .faq-section,
+            .calculator-container {
+                padding: 1.25rem;
+                margin-left: 0.5rem;
+                margin-right: 0.5rem;
+            }
+            
+            .devices-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .cta-buttons {
+                width: 100%;
+            }
+            
+            .product-button,
+            .device-option {
+                font-size: 0.9rem;
+            }
+        }
+        
+        @media (max-width: 400px) {
+            .evian-brand h1 { 
+                font-size: 1.3rem; 
+            }
+            
+            .urgency-badge {
+                font-size: 0.8rem;
+                padding: 0.4rem 1rem;
+            }
+            
+            .products-grid {
+                gap: 1.25rem;
+            }
+            
+            .product-image {
+                height: 180px;
+                padding: 1rem;
+            }
+            
+            .product-content {
+                padding: 1.25rem;
+            }
+            
+            .device-option {
+                padding: 0.8rem;
+                min-height: 90px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Botón WhatsApp -->
+    <a href="https://wa.me/5356595366?text=Hola%20Evian%20Power%20Solutions%2C%20quiero%20información%20sobre%20plantas%20eléctricas" 
+       class="whatsapp-button" 
+       target="_blank"
+       aria-label="Contactar por WhatsApp">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01-1.87-1.87-4.36-2.9-7.01-2.9m0 1.67c2.24 0 4.34.87 5.93 2.46 1.59 1.59 2.46 3.69 2.46 5.93 0 4.54-3.7 8.24-8.24 8.24-1.5 0-2.95-.4-4.2-1.15l-.3-.15-3.12.82.83-3.04-.2-.32a8.28 8.28 0 0 1-1.26-4.4c0-4.54 3.7-8.24 8.24-8.24M8.54 7.33c-.25 0-.43.06-.57.2-.14.14-.22.33-.22.57 0 .24.08.46.23.64.15.18.33.27.56.27.23 0 .41-.09.56-.27.15-.18.23-.4.23-.64 0-.24-.08-.43-.23-.57-.15-.14-.33-.2-.56-.2m6.86 0c-.25 0-.43.06-.57.2-.14.14-.22.33-.22.57 0 .24.08.46.23.64.15.18.33.27.56.27.23 0 .41-.09.56-.27.15-.18.23-.4.23-.64 0-.24-.08-.43-.23-.57-.15-.14-.33-.2-.56-.2"/>
+        </svg>
+    </a>
+
+    <!-- Header con marca Evian y logo -->
+    <header class="header">
+        <div class="container">
+            <!-- Logo Evian -->
+            <div class="evian-header-logo">
+                <img src="img/logo.jpg" alt="Evian Power Solutions Logo" class="lazy-img" loading="lazy" onload="this.classList.add('loaded')" onerror="this.style.display='none'">
+            </div>
+            
+            <div class="evian-brand">
+                <span class="bolt">⚡</span>
+                <h1>Evian Power Solutions</h1>
+            </div>
+            <p class="evian-tagline">Energía limpia, silenciosa y confiable para los momentos que más importan</p>
+            
+            <div class="urgency-badge">
+                🚚 ENTREGA INMEDIATA EN LA HABANA
+            </div>
+            
+            <!-- Mensaje de venta carismático 1 -->
+            <div class="sales-message">
+                <h3>¿Tu comida se echa a perder en cada apagón? ¡Ya no más!</h3>
+                <p>Mientras tus vecinos sufren en la oscuridad, tú puedes tener luz, ventilador, nevera funcionando y hasta ver tu programa favorito. Nuestras plantas eléctricas NO necesitan gasolina, NO hacen ruido y están listas cuando tú las necesites.</p>
+            </div>
+            
+            <a href="#productos" class="product-button" style="max-width: 300px; margin: 0 auto; position: relative; z-index: 1;">
+                ⚡ VER SOLUCIONES DISPONIBLES
+            </a>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Mensaje de venta 2 -->
+        <div class="sales-message" style="margin-top: 2rem;">
+            <h3>⚠️ ADVERTENCIA REAL: Los apagones no avisan</h3>
+            <p>Cada día que esperas es otro día de riesgo para tu comida, tu trabajo, tu comodidad y tu tranquilidad. Más de 500 familias en La Habana ya tomaron la decisión inteligente. ¿Vas a esperar al próximo apagón para actuar?</p>
+        </div>
+
+        <!-- Productos - Todas las ofertas CON IMÁGENES REALES -->
+        <section id="productos" class="products-section">
+            <h2 class="section-title">Nuestras Soluciones de Energía</h2>
+            <p class="section-subtitle">Elige la potencia que necesitas para mantener tu vida normal durante los apagones</p>
+            
+            <div class="products-grid">
+                <!-- Producto 1 -->
+                <div class="product-card">
+                    <div class="product-badge">MÁS VENDIDO</div>
+                    <div class="product-image">
+                        <img src="img/bluetti_256wh.jpg" alt="Bluetti 238Wh" class="lazy-img" loading="lazy" onload="this.classList.add('loaded')" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400\" height=\"300\"><rect width=\"400\" height=\"300\" fill=\"%23f1f5f9\"/><text x=\"200\" y=\"150\" font-family=\"Arial\" font-size=\"18\" fill=\"%230057b8\" text-anchor=\"middle\" dy=\".3em\">Bluetti 238Wh</text></svg>'">
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title">Bluetti 238Wh</h3>
+                        <p class="product-description">Perfecta para emergencias cortas. Mantiene dispositivos esenciales funcionando.</p>
+                        <div class="product-features">
+                            <span class="feature-tag">Sin gasolina</span>
+                            <span class="feature-tag">Silenciosa</span>
+                            <span class="feature-tag">Portátil</span>
+                        </div>
+                        <div class="product-price">395 <small>USD</small></div>
+                        <button class="product-button" onclick="contactProduct('Bluetti 238Wh', 395)">
+                            💬 Consultar Disponibilidad
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Producto 2 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="img/oupes_600W.jpg" alt="Oupes 256WH" class="lazy-img" loading="lazy" onload="this.classList.add('loaded')" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400\" height=\"300\"><rect width=\"400\" height=\"300\" fill=\"%23f1f5f9\"/><text x=\"200\" y=\"150\" font-family=\"Arial\" font-size=\"18\" fill=\"%230057b8\" text-anchor=\"middle\" dy=\".3em\">Oupes 256WH</text></svg>'">
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title">Oupes 256WH</h3>
+                        <p class="product-description">La mejor relación calidad-precio para necesidades básicas durante apagones.</p>
+                        <div class="product-features">
+                            <span class="feature-tag">Mejor precio</span>
+                            <span class="feature-tag">600W pico</span>
+                            <span class="feature-tag">Ligera</span>
+                        </div>
+                        <div class="product-price">360 <small>USD</small></div>
+                        <button class="product-button" onclick="contactProduct('Oupes 256WH', 360)">
+                            💬 Consultar Disponibilidad
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Producto 3 -->
+                <div class="product-card">
+                    <div class="product-badge">NUEVO</div>
+                    <div class="product-image">
+                        <img src="img/Bluetti_ac50.jpeg" alt="Bluetti AC50P" class="lazy-img" loading="lazy" onload="this.classList.add('loaded')" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400\" height=\"300\"><rect width=\"400\" height=\"300\" fill=\"%23f1f5f9\"/><text x=\"200\" y=\"150\" font-family=\"Arial\" font-size=\"18\" fill=\"%230057b8\" text-anchor=\"middle\" dy=\".3em\">Bluetti AC50P</text></svg>'">
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title">Bluetti AC50P</h3>
+                        <p class="product-description">Balance perfecto entre capacidad y precio. Carga rápida para lo esencial.</p>
+                        <div class="product-features">
+                            <span class="feature-tag">500Wh</span>
+                            <span class="feature-tag">Carga rápida</span>
+                            <span class="feature-tag">Versátil</span>
+                        </div>
+                        <div class="product-price">460 <small>USD</small></div>
+                        <button class="product-button" onclick="contactProduct('Bluetti AC50P', 460)">
+                            💬 Consultar Disponibilidad
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Producto 4 -->
+                <div class="product-card">
+                    <div class="product-badge">OFERTA ESPECIAL</div>
+                    <div class="product-image">
+                        <img src="img/Delta2.jpg" alt="EcoFlow Delta 2" class="lazy-img" loading="lazy" onload="this.classList.add('loaded')" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400\" height=\"300\"><rect width=\"400\" height=\"300\" fill=\"%23f1f5f9\"/><text x=\"200\" y=\"150\" font-family=\"Arial\" font-size=\"18\" fill=\"%230057b8\" text-anchor=\"middle\" dy=\".3em\">EcoFlow Delta 2</text></svg>'">
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title">EcoFlow Delta 2</h3>
+                        <p class="product-description">La opción más vendida en La Habana. Potencia para electrodomésticos medianos.</p>
+                        <div class="product-features">
+                            <span class="feature-tag">1024Wh</span>
+                            <span class="feature-tag">1800W</span>
+                            <span class="feature-tag">Carga ultra rápida</span>
+                        </div>
+                        <div class="product-price">650 <small>USD</small></div>
+                        <button class="product-button" onclick="contactProduct('EcoFlow Delta 2', 650)">
+                            💬 Consultar Disponibilidad
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Producto 5 -->
+                <div class="product-card">
+                    <div class="product-badge">OFERTA</div>
+                    <div class="product-image">
+                        <img src="img/Delta3.jpg" alt="EcoFlow Delta 3" class="lazy-img" loading="lazy" onload="this.classList.add('loaded')" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400\" height=\"300\"><rect width=\"400\" height=\"300\" fill=\"%23f1f5f9\"/><text x=\"200\" y=\"150\" font-family=\"Arial\" font-size=\"18\" fill=\"%230057b8\" text-anchor=\"middle\" dy=\".3em\">EcoFlow Delta 3</text></svg>'">
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title">EcoFlow Delta 3</h3>
+                        <p class="product-description">Nueva serie con tecnología mejorada. Potencia elevada y carga súper rápida.</p>
+                        <div class="product-features">
+                            <span class="feature-tag">Tecnología X-Boost</span>
+                            <span class="feature-tag">3600W pico</span>
+                            <span class="feature-tag">45 min carga</span>
+                        </div>
+                        <div class="product-price">830 <small>USD</small></div>
+                        <button class="product-button" onclick="contactProduct('EcoFlow Delta 3', 830)">
+                            💬 Consultar Disponibilidad
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Producto 6 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="img/ecoflow_delta3Classic.jpg" alt="EcoFlow Delta 3 Classic" class="lazy-img" loading="lazy" onload="this.classList.add('loaded')" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400\" height=\"300\"><rect width=\"400\" height=\"300\" fill=\"%23f1f5f9\"/><text x=\"200\" y=\"150\" font-family=\"Arial\" font-size=\"16\" fill=\"%230057b8\" text-anchor=\"middle\" dy=\".3em\">EcoFlow Delta 3 Classic</text></svg>'">
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title">EcoFlow Delta 3 Classic</h3>
+                        <p class="product-description">Versión Classic de la nueva serie. Potencia elevada para necesidades intensivas.</p>
+                        <div class="product-features">
+                            <span class="feature-tag">Versión Classic</span>
+                            <span class="feature-tag">1024Wh</span>
+                            <span class="feature-tag">1800W</span>
+                        </div>
+                        <div class="product-price">770 <small>USD</small></div>
+                        <button class="product-button" onclick="contactProduct('EcoFlow Delta 3 Classic', 770)">
+                            💬 Consultar Disponibilidad
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Producto 7 -->
+                <div class="product-card">
+                    <div class="product-badge">RECOMENDADO</div>
+                    <div class="product-image">
+                        <img src="img/ecoflow_delta3plus.jpg" alt="EcoFlow Delta 3 Plus" class="lazy-img" loading="lazy" onload="this.classList.add('loaded')" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400\" height=\"300\"><rect width=\"400\" height=\"300\" fill=\"%23f1f5f9\"/><text x=\"200\" y=\"150\" font-family=\"Arial\" font-size=\"16\" fill=\"%230057b8\" text-anchor=\"middle\" dy=\".3em\">EcoFlow Delta 3 Plus</text></svg>'">
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title">EcoFlow Delta 3 Plus</h3>
+                        <p class="product-description">Potencia premium para necesidades intensivas. Carga completa en menos de una hora.</p>
+                        <div class="product-features">
+                            <span class="feature-tag">Carga ultra rápida</span>
+                            <span class="feature-tag">Gestión inteligente</span>
+                            <span class="feature-tag">Alta eficiencia</span>
+                        </div>
+                        <div class="product-price">860 <small>USD</small></div>
+                        <button class="product-button" onclick="contactProduct('EcoFlow Delta 3 Plus', 860)">
+                            💬 Consultar Disponibilidad
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Producto 8 -->
+                <div class="product-card">
+                    <div class="product-badge">NUEVA LLEGADA</div>
+                    <div class="product-image">
+                        <img src="img/bluetti-ac180-review-2-apr23.jpg" alt="Bluetti AC180" class="lazy-img" loading="lazy" onload="this.classList.add('loaded')" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400\" height=\"300\"><rect width=\"400\" height=\"300\" fill=\"%23f1f5f9\"/><text x=\"200\" y=\"150\" font-family=\"Arial\" font-size=\"16\" fill=\"%230057b8\" text-anchor=\"middle\" dy=\".3em\">Bluetti AC180</text></svg>'">
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title">Bluetti AC180</h3>
+                        <p class="product-description">Potencia intermedia perfecta para hogares completos. Modo Power Lifting para picos.</p>
+                        <div class="product-features">
+                            <span class="feature-tag">1152Wh</span>
+                            <span class="feature-tag">Modo Power Lifting</span>
+                            <span class="feature-tag">2700W pico</span>
+                        </div>
+                        <div class="product-price">710 <small>USD</small></div>
+                        <button class="product-button" onclick="contactProduct('Bluetti AC180', 710)">
+                            💬 Consultar Disponibilidad
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Producto 9 -->
+                <div class="product-card">
+                    <div class="product-badge">EXPANDIBLE</div>
+                    <div class="product-image">
+                        <img src="img/Ecoflow_Delta2Max.jpg" alt="EcoFlow Delta 2 Max" class="lazy-img" loading="lazy" onload="this.classList.add('loaded')" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400\" height=\"300\"><rect width=\"400\" height=\"300\" fill=\"%23f1f5f9\"/><text x=\"200\" y=\"150\" font-family=\"Arial\" font-size=\"16\" fill=\"%230057b8\" text-anchor=\"middle\" dy=\".3em\">EcoFlow Delta 2 Max</text></svg>'">
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title">EcoFlow Delta 2 Max</h3>
+                        <p class="product-description">Solución expandible para hogares grandes o pequeños negocios. Batería LFP para 10 años.</p>
+                        <div class="product-features">
+                            <span class="feature-tag">2048Wh</span>
+                            <span class="feature-tag">Expandible</span>
+                            <span class="feature-tag">10 años vida</span>
+                        </div>
+                        <div class="product-price">1230 <small>USD</small></div>
+                        <button class="product-button" onclick="contactProduct('EcoFlow Delta 2 Max', 1230)">
+                            💬 Consultar Disponibilidad
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Producto 10 -->
+                <div class="product-card">
+                    <div class="product-badge">POTENCIA TOTAL</div>
+                    <div class="product-image">
+                        <img src="img/Ecoflow_Delta_3_Pro.jpeg" alt="EcoFlow Delta 3 Pro" class="lazy-img" loading="lazy" onload="this.classList.add('loaded')" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400\" height=\"300\"><rect width=\"400\" height=\"300\" fill=\"%23f1f5f9\"/><text x=\"200\" y=\"150\" font-family=\"Arial\" font-size=\"16\" fill=\"%230057b8\" text-anchor=\"middle\" dy=\".3em\">EcoFlow Delta 3 Pro</text></svg>'">
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title">EcoFlow Delta 3 Pro</h3>
+                        <p class="product-description">La solución definitiva para hogares grandes o negocios. Expandible hasta 48kWh.</p>
+                        <div class="product-features">
+                            <span class="feature-tag">4096Wh</span>
+                            <span class="feature-tag">4000W</span>
+                            <span class="feature-tag">Expandible 48kWh</span>
+                        </div>
+                        <div class="product-price">3090 <small>USD</small></div>
+                        <button class="product-button" onclick="contactProduct('EcoFlow Delta 3 Pro', 3090)">
+                            💬 Consultar Disponibilidad
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Producto 11 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="img/Delta3-1500.jpg" alt="EcoFlow Delta 3-1500" class="lazy-img" loading="lazy" onload="this.classList.add('loaded')" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400\" height=\"300\"><rect width=\"400\" height=\"300\" fill=\"%23f1f5f9\"/><text x=\"200\" y=\"150\" font-family=\"Arial\" font-size=\"16\" fill=\"%230057b8\" text-anchor=\"middle\" dy=\".3em\">EcoFlow Delta 3-1500</text></svg>'">
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title">EcoFlow Delta 3-1500</h3>
+                        <p class="product-description">Modelo especial con potencia regulada a 1500W para aplicaciones específicas.</p>
+                        <div class="product-features">
+                            <span class="feature-tag">Potencia regulada</span>
+                            <span class="feature-tag">1500W</span>
+                            <span class="feature-tag">Uso controlado</span>
+                        </div>
+                        <div class="product-price">880 <small>USD</small></div>
+                        <button class="product-button" onclick="contactProduct('EcoFlow Delta 3-1500', 880)">
+                            💬 Consultar Disponibilidad
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dudas Frecuentes -->
+        <section class="faq-section">
+            <h2 class="section-title">¿Tienes dudas? Aquí las resolvemos</h2>
+            
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>🔋</span> ¿Necesitan gasolina estas plantas eléctricas?
+                </div>
+                <div class="faq-answer">¡Para nada! Todas nuestras plantas eléctricas funcionan con baterías de litio recargables. Solo necesitas cargarlas en la corriente eléctrica cuando hay luz, y estarán listas para el próximo apagón. Cero humo, cero olor a gasolina.</div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>🔇</span> ¿Hacen mucho ruido como las plantas tradicionales?
+                </div>
+                <div class="faq-answer">¡Son completamente silenciosas! A diferencia de las plantas a gasolina que suenan como un motor, estas son tan silenciosas como un cargador de laptop. Puedes tenerlas en la sala, habitación o cocina sin molestias.</div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>🕒</span> ¿Cuánto tiempo duran encendidas?
+                </div>
+                <div class="faq-answer">Depende del modelo y de lo que conectes. Desde 4-6 horas para un ventilador pequeño con el Bluetti 238Wh, hasta 24-48 horas para una casa completa con el EcoFlow Delta 3 Pro. ¡Usa nuestra calculadora para saber exactamente!</div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>🚚</span> ¿La mensajeria es gratis?
+                </div>
+                <div class="faq-answer">Depende del producto y puede variar segun su domicilio. Para entregas en La Habana ofrecemos opciones gratuitas y express con costo adicional. ¡Contáctanos para un presupuesto exacto!</div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>💸</span> ¿Aceptan pesos cubanos (CUP)?
+                </div>
+                <div class="faq-answer">Sí, aceptamos USD, EUR, CUP y transferencias Zelle. Para pagos en CUP, usamos el tipo de cambio del día. ¡Contáctanos para más detalles!</div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>⚡</span> ¿Puedo conectar el refrigerador?
+                </div>
+                <div class="faq-answer">¡Claro! Los modelos Delta 2, Delta 3 y superiores pueden mantener un refrigerador funcionando por horas. El refrigerador es lo primero que conectan nuestros clientes para no perder la comida durante los apagones prolongados.</div>
+            </div>
+        </section>
+
+        <!-- Calculadora Mejorada - AHORA CON TODOS LOS MODELOS -->
+        <section class="calculator-section">
+            <h2 class="section-title">Calculadora de Autonomía Inteligente</h2>
+            <p class="section-subtitle">Selecciona EXACTAMENTE lo que conectarías durante un apagón y te decimos cuánto durará con CADA modelo</p>
+            
+            <div class="calculator-container">
+                <div class="calc-grid">
+                    <!-- Panel izquierdo: Selección -->
+                    <div>
+                        <h3 style="color: var(--primary); margin-bottom: 1rem; font-size: 1.3rem;">1. Selecciona tus equipos</h3>
+                        <p style="color: var(--gray); margin-bottom: 1.5rem; font-size: 0.95rem;">Cada click agrega el equipo. Puedes agregar múltiples del mismo tipo.</p>
+                        
+                        <div class="devices-grid-container">
+                            <div class="devices-grid" id="devicesGrid">
+                                <!-- Los dispositivos se cargan con JavaScript -->
+                            </div>
+                        </div>
+                        
+                        <div style="background: #f0f9ff; padding: 1.25rem; border-radius: var(--radius); margin-top: 2rem;">
+                            <h4 style="color: var(--primary); margin-bottom: 0.75rem; font-size: 1.1rem;">¿No ves tu equipo?</h4>
+                            <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 0.75rem;">
+                                <input type="text" id="customDeviceName" placeholder="Ej: Bomba de agua" style="flex: 1; min-width: 200px; padding: 0.85rem; border: 1px solid var(--border); border-radius: 6px; font-size: 0.95rem;">
+                                <input type="number" id="customDeviceWatts" placeholder="Watts" style="width: 120px; padding: 0.85rem; border: 1px solid var(--border); border-radius: 6px; font-size: 0.95rem;">
+                            </div>
+                            <button onclick="addCustomDevice()" style="width: 100%; padding: 0.85rem; background: var(--gray); color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 0.95rem; transition: background 0.2s ease;">
+                                Agregar Equipo Personalizado
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Panel derecho: Resultados - TODOS LOS MODELOS -->
+                    <div>
+                        <h3 style="color: var(--primary); margin-bottom: 1rem; font-size: 1.3rem;">2. Tus equipos seleccionados</h3>
+                        
+                        <div class="selected-devices-container" id="selectedDevices">
+                            <p style="color: var(--gray); text-align: center; padding: 2rem; width: 100%;" id="noDevicesMessage">
+                                👆 Haz clic en los equipos de la izquierda para agregarlos aquí
+                            </p>
+                        </div>
+                        
+                        <div class="results-panel">
+                            <h3 style="color: white; margin-bottom: 1.25rem; font-size: 1.3rem;">3. Duración con cada modelo</h3>
+                            
+                            <div class="result-item">
+                                <span>Consumo total:</span>
+                                <span class="result-value" id="totalWatts">0 W</span>
+                            </div>
+                            
+                            <!-- TODOS LOS MODELOS AHORA APARECEN -->
+                            <div class="result-item">
+                                <span>Bluetti 238Wh (395 USD):</span>
+                                <span class="result-value" id="resultBluetti238">0h</span>
+                            </div>
+                            
+                            <div class="result-item">
+                                <span>Oupes 256WH (360 USD):</span>
+                                <span class="result-value" id="resultOupes256">0h</span>
+                            </div>
+                            
+                            <div class="result-item">
+                                <span>Bluetti AC50P (460 USD):</span>
+                                <span class="result-value" id="resultBluettiAC50P">0h</span>
+                            </div>
+                            
+                            <div class="result-item">
+                                <span>EcoFlow Delta 2 (650 USD):</span>
+                                <span class="result-value" id="resultDelta2">0h</span>
+                            </div>
+                            
+                            <div class="result-item">
+                                <span>EcoFlow Delta 3 (830 USD):</span>
+                                <span class="result-value" id="resultDelta3">0h</span>
+                            </div>
+                            
+                            <div class="result-item">
+                                <span>EcoFlow Delta 3 Classic (770 USD):</span>
+                                <span class="result-value" id="resultDelta3Classic">0h</span>
+                            </div>
+                            
+                            <div class="result-item">
+                                <span>EcoFlow Delta 3 Plus (860 USD):</span>
+                                <span class="result-value" id="resultDelta3Plus">0h</span>
+                            </div>
+                            
+                            <div class="result-item">
+                                <span>Bluetti AC180 (710 USD):</span>
+                                <span class="result-value" id="resultBluettiAC180">0h</span>
+                            </div>
+                            
+                            <div class="result-item">
+                                <span>EcoFlow Delta 2 Max (1230 USD):</span>
+                                <span class="result-value" id="resultDelta2Max">0h</span>
+                            </div>
+                            
+                            <div class="result-item">
+                                <span>EcoFlow Delta 3 Pro (3090 USD):</span>
+                                <span class="result-value" id="resultDelta3Pro">0h</span>
+                            </div>
+                            
+                            <div class="result-item">
+                                <span>EcoFlow Delta 3-1500 (880 USD):</span>
+                                <span class="result-value" id="resultDelta31500">0h</span>
+                            </div>
+                            
+                            <div style="margin-top: 1.75rem; padding-top: 1.25rem; border-top: 1px solid rgba(255, 255, 255, 0.2);">
+                                <p style="color: #ffd700; font-weight: 700; font-size: 1.05rem; margin-bottom: 0.5rem;">Recomendación personalizada:</p>
+                                <p style="color: rgba(255, 255, 255, 0.95); font-size: 0.95rem; line-height: 1.5;" id="recommendation">
+                                    Agrega equipos para obtener recomendación
+                                </p>
+                            </div>
+                            
+                            <a href="https://wa.me/5356595366?text=Hola%2C%20acabo%20de%20usar%20la%20calculadora%20y%20quiero%20asesor%C3%ADa%20personalizada" 
+                               style="display: block; background: #25D366; color: white; text-align: center; padding: 1.1rem; border-radius: 8px; text-decoration: none; margin-top: 1.75rem; font-weight: 600; font-size: 1rem; transition: background 0.2s ease;"
+                               target="_blank" id="whatsappResultsLink">
+                                💬 Consultar por WhatsApp con mis resultados
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Final -->
+        <section class="final-cta">
+            <h2>¿Vas a Esperar al Próximo Apagón?</h2>
+            <p>Cada día que pasa es otro día de riesgo. Tu comida, tu trabajo, tu tranquilidad... todo depende de esta decisión.</p>
+            
+            <div class="cta-buttons">
+                <a href="https://wa.me/5356595366?text=¡NO%20QUIERO%20ESPERAR%20MÁS!%20Quiero%20mi%20planta%20eléctrica%20con%20entrega%20INMEDIATA%20en%20La%20Habana." 
+                   class="product-button" 
+                   style="background: #25D366;"
+                   target="_blank">
+                    🚀 QUIERO ENERGÍA SEGURA YA
+                </a>
+                
+                <a href="https://wa.me/5356595366?text=Tengo%20dudas%20sobre%20qu%C3%A9%20modelo%20elegir.%20%C2%BFPodr%C3%ADan%20asesorarme%20gratis%3F" 
+                   class="product-button" 
+                   style="background: var(--accent);"
+                   target="_blank">
+                    ❓ NECESITO ASESORÍA GRATIS
+                </a>
+            </div>
+            
+            <div class="cta-features">
+                <p>✅ Disponible en La Habana • ✅ Entrega cuando usted desee • ✅ Garantía incluida • ✅ Sin gasolina • ✅ Completamente silenciosa</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer con logo -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-logo">
+                <img src="img/Logo.jpg" alt="Evian Power Solutions Logo" style="max-width: 180px; height: auto;" onerror="this.style.display='none'">
+            </div>
+            
+            <p style="color: #cbd5e1; margin: 1rem 0; max-width: 600px; margin-left: auto; margin-right: auto;">
+                Más de 500 familias en La Habana ya no sufren apagones. Únete a ellas.
+            </p>
+            
+            <div class="footer-contact">
+                <p><strong>📱 WhatsApp 24/7:</strong> +53 56595366</p>
+                <p><strong>🕒 Atención:</strong> Lunes a Domingo, 8:00 AM - 10:00 PM</p>
+                <p><strong>🚚 Entrega:</strong> Toda La Habana (Cuando usted desee)</p>
+                <p><strong>💳 Aceptamos:</strong> USD • EUR • CUP • Zelle • Transferencias</p>
+            </div>
+            
+            <div class="copyright">
+                © 2025 Evian Power Solutions - Energía Segura en la Habana.<br>
+                Los precios y disponibilidad pueden variar. Entregas solo en La Habana.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ===== CONFIGURACIÓN INICIAL =====
+        const devices = [
+            { name: "Teléfono móvil", watts: 10, icon: "📱" },
+            { name: "Luz LED 10W", watts: 10, icon: "💡" },
+            { name: "Router WiFi", watts: 15, icon: "📡" },
+            { name: "Laptop", watts: 60, icon: "💻" },
+            { name: "Ventilador pequeño", watts: 30, icon: "🌀" },
+            { name: "Nevera pequeña", watts: 100, icon: "❄️" },
+            { name: "TV 32' LED", watts: 50, icon: "📺" },
+            { name: "Microondas", watts: 800, icon: "🍽️" },
+            { name: "Nevera grande", watts: 200, icon: "🧊" },
+            { name: "PC escritorio", watts: 150, icon: "🖥️" },
+            { name: "Aire acondicionado", watts: 1000, icon: "💨" },
+            { name: "Lavadora", watts: 500, icon: "🧺" }
+        ];
+        
+        // AHORA INCLUIMOS TODOS LOS MODELOS
+        const models = {
+            "Bluetti 238Wh": { capacity: 238, price: 395 },
+            "Oupes 256WH": { capacity: 256, price: 360 },
+            "Bluetti AC50P": { capacity: 500, price: 460 },
+            "EcoFlow Delta 2": { capacity: 1024, price: 650 },
+            "EcoFlow Delta 3": { capacity: 1024, price: 830 },
+            "EcoFlow Delta 3 Classic": { capacity: 1024, price: 770 },
+            "EcoFlow Delta 3 Plus": { capacity: 1024, price: 860 },
+            "Bluetti AC180": { capacity: 1152, price: 710 },
+            "EcoFlow Delta 2 Max": { capacity: 2048, price: 1230 },
+            "EcoFlow Delta 3 Pro": { capacity: 4096, price: 3090 },
+            "EcoFlow Delta 3-1500": { capacity: 1024, price: 880 }
+        };
+        
+        let selectedDevices = [];
+        
+        // ===== INICIALIZACIÓN =====
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('⚡ Evian Power Solutions - Página cargada');
+            initDevicesGrid();
+            updateCalculator();
+            
+            // Asegurar que las imágenes tengan el atributo alt
+            document.querySelectorAll('.product-image img').forEach(img => {
+                if (!img.alt) {
+                    const productName = img.closest('.product-card').querySelector('.product-title').textContent;
+                    img.alt = productName;
+                }
+            });
+        });
+        
+        // ===== FUNCIONES DE PRODUCTOS =====
+        function contactProduct(productName, price) {
+            const message = `¡Hola Evian Power Solutions! Estoy interesado en:\n\n*${productName}*\nPrecio: ${price} USD\n\n¿Podrían darme información sobre disponibilidad y entrega en La Habana?`;
+            const url = `https://wa.me/5356595366?text=${encodeURIComponent(message)}`;
+            window.open(url, '_blank');
+        }
+        
+        // ===== FAQ =====
+        function toggleFaq(element) {
+            const answer = element.nextElementSibling;
+            answer.classList.toggle('show');
+        }
+        
+        // ===== CALCULADORA =====
+        function initDevicesGrid() {
+            const grid = document.getElementById('devicesGrid');
+            grid.innerHTML = '';
+            
+            devices.forEach(device => {
+                const button = document.createElement('button');
+                button.className = 'device-option';
+                button.innerHTML = `
+                    <span style="font-size: 1.5rem; margin-bottom: 0.5rem;">${device.icon}</span>
+                    <strong>${device.name}</strong>
+                    <small>${device.watts}W</small>
+                `;
+                button.onclick = () => addDevice(device);
+                grid.appendChild(button);
+            });
+        }
+        
+        function addDevice(device) {
+            // Agregar con ID único
+            const deviceWithId = {
+                ...device,
+                id: Date.now() + Math.random()
+            };
+            selectedDevices.push(deviceWithId);
+            updateSelectedDevicesDisplay();
+            updateCalculator();
+            
+            // Feedback visual
+            const button = event.target.closest('.device-option');
+            if (button) {
+                button.classList.add('selected');
+                setTimeout(() => {
+                    button.classList.remove('selected');
+                }, 300);
+            }
+        }
+        
+        function updateSelectedDevicesDisplay() {
+            const container = document.getElementById('selectedDevices');
+            const noDevicesMessage = document.getElementById('noDevicesMessage');
+            
+            if (selectedDevices.length === 0) {
+                container.innerHTML = '<p style="color: var(--gray); text-align: center; padding: 2rem; width: 100%;" id="noDevicesMessage">👆 Haz clic en los equipos de la izquierda para agregarlos aquí</p>';
+                return;
+            }
+            
+            noDevicesMessage?.remove();
+            
+            // Agrupar por tipo para mostrar cantidad
+            const deviceCounts = {};
+            selectedDevices.forEach(device => {
+                const key = `${device.name}|${device.watts}`;
+                if (!deviceCounts[key]) {
+                    deviceCounts[key] = {
+                        device: device,
+                        count: 0,
+                        ids: []
+                    };
+                }
+                deviceCounts[key].count++;
+                deviceCounts[key].ids.push(device.id);
+            });
+            
+            container.innerHTML = '';
+            
+            Object.values(deviceCounts).forEach(item => {
+                const tag = document.createElement('div');
+                tag.className = 'device-tag';
+                tag.innerHTML = `
+                    <span>${item.device.icon} ${item.device.name} (${item.device.watts}W)</span>
+                    ${item.count > 1 ? `<span class="device-tag-count">${item.count}</span>` : ''}
+                    <button class="device-tag-remove" onclick="removeDevice('${item.ids.join(',')}')">×</button>
+                `;
+                container.appendChild(tag);
+            });
+        }
+        
+        function removeDevice(idsString) {
+            const ids = idsString.split(',');
+            
+            if (ids.length === 1) {
+                // Eliminar solo uno
+                const idToRemove = ids[0];
+                selectedDevices = selectedDevices.filter(device => device.id != idToRemove);
+            } else {
+                // Preguntar cuántos eliminar
+                const deviceName = selectedDevices.find(d => d.id == ids[0])?.name;
+                const count = parseInt(prompt(`¿Cuántas unidades de ${deviceName} quieres eliminar? (1-${ids.length})`, '1'));
+                
+                if (count && count > 0 && count <= ids.length) {
+                    // Eliminar la cantidad especificada
+                    for (let i = 0; i < count; i++) {
+                        selectedDevices = selectedDevices.filter(device => device.id != ids[i]);
+                    }
+                }
+            }
+            
+            updateSelectedDevicesDisplay();
+            updateCalculator();
+        }
+        
+        function addCustomDevice() {
+            const nameInput = document.getElementById('customDeviceName');
+            const wattsInput = document.getElementById('customDeviceWatts');
+            
+            const name = nameInput.value.trim();
+            const watts = parseInt(wattsInput.value);
+            
+            if (!name || isNaN(watts) || watts <= 0) {
+                alert('Por favor, ingresa un nombre válido y watts mayores a 0');
+                return;
+            }
+            
+            if (watts > 5000) {
+                alert('Por favor, ingresa un valor de watts razonable (máximo 5000W)');
+                return;
+            }
+            
+            const device = {
+                name: `🔧 ${name}`,
+                watts: watts,
+                icon: '🔧',
+                id: Date.now() + Math.random()
+            };
+            
+            selectedDevices.push(device);
+            updateSelectedDevicesDisplay();
+            updateCalculator();
+            
+            // Limpiar inputs
+            nameInput.value = '';
+            wattsInput.value = '';
+            
+            // Feedback
+            nameInput.focus();
+        }
+        
+        function calculateDuration(capacityWh, totalWatts) {
+            if (totalWatts === 0) return '0h';
+            
+            const hours = capacityWh / totalWatts;
+            
+            if (hours >= 24) {
+                const days = Math.floor(hours / 24);
+                const remainingHours = Math.floor(hours % 24);
+                return `${days}d ${remainingHours}h`;
+            } else if (hours >= 1) {
+                return `${hours.toFixed(1)}h`;
+            } else {
+                const minutes = Math.floor(hours * 60);
+                if (minutes === 0) return '<1min';
+                return `${minutes}min`;
+            }
+        }
+        
+        function updateCalculator() {
+            const totalWatts = selectedDevices.reduce((sum, device) => sum + device.watts, 0);
+            
+            // Actualizar total
+            document.getElementById('totalWatts').textContent = `${totalWatts} W`;
+            
+            // Calcular duraciones para TODOS los modelos
+            if (totalWatts > 0) {
+                // Actualizar cada resultado individualmente
+                document.getElementById('resultBluetti238').textContent = calculateDuration(models["Bluetti 238Wh"].capacity, totalWatts);
+                document.getElementById('resultOupes256').textContent = calculateDuration(models["Oupes 256WH"].capacity, totalWatts);
+                document.getElementById('resultBluettiAC50P').textContent = calculateDuration(models["Bluetti AC50P"].capacity, totalWatts);
+                document.getElementById('resultDelta2').textContent = calculateDuration(models["EcoFlow Delta 2"].capacity, totalWatts);
+                document.getElementById('resultDelta3').textContent = calculateDuration(models["EcoFlow Delta 3"].capacity, totalWatts);
+                document.getElementById('resultDelta3Classic').textContent = calculateDuration(models["EcoFlow Delta 3 Classic"].capacity, totalWatts);
+                document.getElementById('resultDelta3Plus').textContent = calculateDuration(models["EcoFlow Delta 3 Plus"].capacity, totalWatts);
+                document.getElementById('resultBluettiAC180').textContent = calculateDuration(models["Bluetti AC180"].capacity, totalWatts);
+                document.getElementById('resultDelta2Max').textContent = calculateDuration(models["EcoFlow Delta 2 Max"].capacity, totalWatts);
+                document.getElementById('resultDelta3Pro').textContent = calculateDuration(models["EcoFlow Delta 3 Pro"].capacity, totalWatts);
+                document.getElementById('resultDelta31500').textContent = calculateDuration(models["EcoFlow Delta 3-1500"].capacity, totalWatts);
+                
+                // Recomendación mejorada
+                let recommendation = '';
+                if (totalWatts <= 300) {
+                    recommendation = 'Bluetti 238Wh (395 USD) o Oupes 256WH (360 USD) - Perfectas para necesidades básicas';
+                } else if (totalWatts <= 600) {
+                    recommendation = 'Bluetti AC50P (460 USD) - Ideal para hogares pequeños';
+                } else if (totalWatts <= 1200) {
+                    recommendation = 'EcoFlow Delta 2 (650 USD) o Bluetti AC180 (710 USD) - Para hogares medianos';
+                } else if (totalWatts <= 2000) {
+                    recommendation = 'EcoFlow Delta 3 (830 USD) o Delta 3 Plus (860 USD) - Alta potencia para necesidades intensivas';
+                } else if (totalWatts <= 3500) {
+                    recommendation = 'EcoFlow Delta 2 Max (1230 USD) - Expandible para crecimiento futuro';
+                } else {
+                    recommendation = 'EcoFlow Delta 3 Pro (3090 USD) - La solución definitiva para casas grandes o negocios';
+                }
+                
+                document.getElementById('recommendation').textContent = recommendation;
+                
+                // Actualizar enlace WhatsApp con TODOS los datos
+                const whatsappLink = document.getElementById('whatsappResultsLink');
+                const deviceList = selectedDevices.map(d => `• ${d.name}: ${d.watts}W`).join('\n');
+                
+                // Crear resumen de resultados
+                let resultsSummary = "RESULTADOS DE LA CALCULADORA:\n\n";
+                resultsSummary += `Consumo total: ${totalWatts}W\n\n`;
+                resultsSummary += "Duración estimada con modelos destacados:\n";
+                resultsSummary += `• Bluetti 238Wh: ${calculateDuration(models["Bluetti 238Wh"].capacity, totalWatts)}\n`;
+                resultsSummary += `• EcoFlow Delta 2: ${calculateDuration(models["EcoFlow Delta 2"].capacity, totalWatts)}\n`;
+                resultsSummary += `• EcoFlow Delta 3 Pro: ${calculateDuration(models["EcoFlow Delta 3 Pro"].capacity, totalWatts)}\n\n`;
+                resultsSummary += `Recomendación: ${recommendation}\n\n`;
+                resultsSummary += "EQUIPOS SELECCIONADOS:\n" + deviceList;
+                
+                const message = `¡Hola Evian Power Solutions! \n\n${resultsSummary}\n\n¿Podemos coordinar entrega en La Habana?`;
+                whatsappLink.href = `https://wa.me/5356595366?text=${encodeURIComponent(message)}`;
+            } else {
+                // Resetear todos los valores a 0
+                Object.keys(models).forEach(modelName => {
+                    const elementId = `result${modelName.replace(/\s+/g, '').replace(/-/g, '')}`;
+                    const element = document.getElementById(elementId);
+                    if (element) {
+                        element.textContent = '0h';
+                    }
+                });
+                document.getElementById('recommendation').textContent = 'Agrega equipos para obtener recomendación personalizada';
+            }
+        }
+        
+        // Optimización para conexiones lentas
+        window.addEventListener('load', function() {
+            console.log('✅ Página completamente cargada y optimizada para Cuba');
+            document.body.style.opacity = 1;
+            
+            // Cargar imágenes perezosas
+            const lazyImages = document.querySelectorAll('.lazy-img');
+            lazyImages.forEach(img => {
+                if (img.complete) {
+                    img.classList.add('loaded');
+                }
+            });
+            
+            // Agregar event listeners para imágenes que fallen
+            lazyImages.forEach(img => {
+                img.addEventListener('error', function() {
+                    this.style.opacity = '1';
+                    this.classList.add('loaded');
+                });
+            });
+        });
+        
+        // Mejorar accesibilidad
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter' && e.target.id === 'customDeviceWatts') {
+                addCustomDevice();
+            }
+        });
+    </script>
+</body>
+</html>
