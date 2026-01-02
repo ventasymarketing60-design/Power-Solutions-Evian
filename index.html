@@ -1258,12 +1258,12 @@
         { name: "Horno eléctrico", watts: 1200, icon: "🔥", voltage: "220V" }
     ];
     
-    // TODOS LOS MODELOS 2026 CON INFO DE VOLTAJE
+    // Solo Delta Pro y Delta 3 Pro son 110V y 220V
     const models2026 = {
         "BLUETTI": { capacity: 238, price: 395, voltage: "110V" },
         "Ampace Andes": { capacity: 600, price: 460, voltage: "110V" },
         "EcoFlow Delta 2": { capacity: 1024, price: 690, voltage: "110V" },
-        "EcoFlow Delta 3": { capacity: 1024, price: 830, voltage: "110V y 220V" },
+        "EcoFlow Delta 3": { capacity: 1024, price: 830, voltage: "110V" },
         "BLUETTI AC180": { capacity: 1152, price: 710, voltage: "110V" },
         "EcoFlow Delta 2 Max": { capacity: 2048, price: 1230, voltage: "110V" },
         "EcoFlow Delta 3 Classic": { capacity: 1024, price: 730, voltage: "110V" },
@@ -1278,7 +1278,7 @@
     document.addEventListener('DOMContentLoaded', function() {
         console.log('⚡ Power Solutions 2026 - Página cargada');
         initDevicesGrid();
-        updateCalculator();
+        updateCalculator(); // Inicializar con valores 0
         
         // Lazy loading para imágenes
         const images = document.querySelectorAll('img');
@@ -1309,13 +1309,14 @@
     // ===== CALCULADORA 2026 =====
     function initDevicesGrid() {
         const grid = document.getElementById('devicesGrid');
+        if (!grid) return;
+        
         grid.innerHTML = '';
         
         devices.forEach(device => {
             const button = document.createElement('button');
             button.className = 'device-option';
             
-            // Destacar equipos 220V
             const is220V = device.voltage === "220V";
             const voltageBadge = is220V ? '<span style="color: #ff6b00; font-size: 0.7rem; display: block; margin-top: 2px;">⚡ 220V</span>' : '';
             
@@ -1333,8 +1334,6 @@
             
             button.onclick = () => {
                 addDevice(device);
-                // Actualizar detección de 220V
-                checkFor220VEquipment();
             };
             grid.appendChild(button);
         });
@@ -1364,17 +1363,23 @@
                         <div>
                             <strong>¡ATENCIÓN - EQUIPOS 220V DETECTADOS!</strong>
                             <p style="margin: 5px 0 0; font-size: 0.9rem;">
-                                Has seleccionado equipos de 220V (aire acondicionado, lavadora, etc.). 
-                                Solo los modelos <strong>EcoFlow Delta 3</strong>, <strong>Delta Pro</strong> y <strong>Delta 3 Pro</strong> 
+                                Tienes equipos de 220V (aire acondicionado, lavadora, etc.). 
+                                Solo los modelos <strong>EcoFlow Delta Pro</strong> y <strong>Delta 3 Pro</strong> 
                                 soportan 110V y 220V. Los demás modelos son solo 110V.
+                                <br><br>
+                                <strong>NOTA:</strong> La Delta 3 normal es solo 110V.
                             </p>
                         </div>
                     </div>
                 `;
                 
                 const calculatorContainer = document.querySelector('.calculator-container');
-                const firstChild = calculatorContainer.querySelector('.calc-grid > div:first-child');
-                firstChild.appendChild(warning);
+                if (calculatorContainer) {
+                    const firstChild = calculatorContainer.querySelector('.calc-grid > div:first-child');
+                    if (firstChild) {
+                        firstChild.appendChild(warning);
+                    }
+                }
             }
         } else {
             if (warningElement) {
@@ -1390,9 +1395,10 @@
         };
         selectedDevices.push(deviceWithId);
         updateSelectedDevicesDisplay();
+        checkFor220VEquipment();
         updateCalculator();
         
-        const button = event.target.closest('.device-option');
+        const button = event?.target?.closest('.device-option');
         if (button) {
             button.classList.add('selected');
             setTimeout(() => {
@@ -1405,10 +1411,11 @@
         const container = document.getElementById('selectedDevices');
         const noDevicesMessage = document.getElementById('noDevicesMessage');
         
+        if (!container) return;
+        
         if (selectedDevices.length === 0) {
             container.innerHTML = '<p style="color: var(--gray); text-align: center; padding: 2rem; width: 100%;" id="noDevicesMessage">👆 Haz clic en los equipos de la izquierda para agregarlos aquí</p>';
             
-            // Remover advertencia de voltaje si no hay equipos
             has220VEquipment = false;
             const warningElement = document.getElementById('voltageWarning');
             if (warningElement) {
@@ -1418,7 +1425,9 @@
             return;
         }
         
-        noDevicesMessage?.remove();
+        if (noDevicesMessage) {
+            noDevicesMessage.remove();
+        }
         
         const deviceCounts = {};
         selectedDevices.forEach(device => {
@@ -1473,7 +1482,6 @@
             }
         }
         
-        // Verificar si aún hay equipos 220V
         checkFor220VEquipment();
         updateSelectedDevicesDisplay();
         updateCalculator();
@@ -1482,6 +1490,8 @@
     function addCustomDevice() {
         const nameInput = document.getElementById('customDeviceName');
         const wattsInput = document.getElementById('customDeviceWatts');
+        
+        if (!nameInput || !wattsInput) return;
         
         const name = nameInput.value.trim();
         const watts = parseInt(wattsInput.value);
@@ -1496,7 +1506,6 @@
             return;
         }
         
-        // Preguntar voltaje para equipos personalizados
         const voltage = confirm('¿Este equipo es de 220V?\n\nAceptar = 220V\nCancelar = 110V') ? "220V" : "110V";
         
         const device = {
@@ -1518,7 +1527,8 @@
     }
     
     function calculateDuration(capacityWh, totalWatts) {
-        if (totalWatts === 0) return '0h';
+        if (totalWatts <= 0) return '0h';
+        if (capacityWh <= 0) return '0h';
         
         const hours = capacityWh / totalWatts;
         
@@ -1538,117 +1548,174 @@
     function updateCalculator() {
         const totalWatts = selectedDevices.reduce((sum, device) => sum + device.watts, 0);
         
-        document.getElementById('totalWatts').textContent = `${totalWatts} W`;
+        // Actualizar consumo total
+        const totalWattsElement = document.getElementById('totalWatts');
+        if (totalWattsElement) {
+            totalWattsElement.textContent = `${totalWatts} W`;
+        }
         
-        if (totalWatts > 0) {
-            // Actualizar cada resultado individualmente
-            Object.keys(models2026).forEach(modelName => {
-                const elementId = `result${modelName.replace(/\s+/g, '').replace(/-/g, '')}`;
-                const element = document.getElementById(elementId);
+        // Calcular y mostrar duraciones para CADA modelo - CON IDS CORRECTOS
+        const modelElements = [
+            { id: 'resultBluetti', model: "BLUETTI" },
+            { id: 'resultAmpace', model: "Ampace Andes" },
+            { id: 'resultDelta2', model: "EcoFlow Delta 2" },
+            { id: 'resultDelta3', model: "EcoFlow Delta 3" },
+            { id: 'resultBluettiAC180', model: "BLUETTI AC180" },
+            { id: 'resultDelta2Max', model: "EcoFlow Delta 2 Max" },
+            { id: 'resultDelta3Classic', model: "EcoFlow Delta 3 Classic" },
+            { id: 'resultDeltaPro', model: "EcoFlow Delta Pro" },
+            { id: 'resultDelta3Pro', model: "EcoFlow Delta 3 Pro" }
+        ];
+        
+        modelElements.forEach(item => {
+            const element = document.getElementById(item.id);
+            if (element) {
+                const model = models2026[item.model];
                 
-                if (element) {
-                    const model = models2026[modelName];
+                if (totalWatts > 0 && model && model.capacity > 0) {
                     const duration = calculateDuration(model.capacity, totalWatts);
                     
-                    // Resaltar modelos compatibles con 220V si hay equipos 220V
                     if (has220VEquipment) {
                         if (model.voltage === "110V y 220V") {
-                            element.innerHTML = `${duration} <span style="color: #00a651; font-size: 0.8em;">✅ Compatible 220V</span>`;
+                            element.innerHTML = `${duration} <span style="color: #00a651; font-size: 0.8em;">✅ 110V/220V</span>`;
                             element.parentElement.style.background = 'rgba(0, 166, 81, 0.1)';
-                            element.parentElement.style.borderRadius = '6px';
-                            element.parentElement.style.padding = '0.5rem';
                             element.parentElement.style.borderLeft = '4px solid #00a651';
-                        } else if (model.voltage === "110V") {
+                        } else {
                             element.innerHTML = `${duration} <span style="color: #dc2626; font-size: 0.8em;">❌ Solo 110V</span>`;
                             element.parentElement.style.background = 'rgba(220, 38, 38, 0.1)';
-                            element.parentElement.style.borderRadius = '6px';
-                            element.parentElement.style.padding = '0.5rem';
                             element.parentElement.style.opacity = '0.6';
                         }
                     } else {
-                        element.innerHTML = duration;
+                        element.textContent = duration;
                         element.parentElement.style.background = '';
                         element.parentElement.style.borderLeft = '';
-                        element.parentElement.style.padding = '0.9rem 0';
                         element.parentElement.style.opacity = '1';
                     }
+                    
+                    element.parentElement.style.borderRadius = '6px';
+                    element.parentElement.style.padding = '0.5rem';
+                } else {
+                    element.textContent = '0h';
+                    element.parentElement.style.background = '';
+                    element.parentElement.style.borderLeft = '';
+                    element.parentElement.style.opacity = '1';
+                    element.parentElement.style.padding = '0.9rem 0';
                 }
-            });
-            
-            // Recomendación 2026 mejorada con info de voltaje
+            }
+        });
+        
+        // RECOMENDACIÓN PERSONALIZADA
+        const recommendationElement = document.getElementById('recommendation');
+        if (recommendationElement) {
             let recommendation = '';
             
-            if (has220VEquipment) {
+            if (totalWatts === 0) {
+                recommendation = 'Agrega equipos para obtener una recomendación personalizada según tus necesidades';
+            } else if (has220VEquipment) {
                 // Solo recomendar modelos compatibles con 220V
                 recommendation = `<strong>🚨 EQUIPOS 220V DETECTADOS 🚨</strong><br><br>`;
-                recommendation += `Tienes equipos de 220V (aire acondicionado, lavadora, etc.). <strong>Solo estos modelos son compatibles:</strong><br><br>`;
+                recommendation += `Tienes equipos de 220V (${totalWatts}W). <strong>Solo estos modelos son compatibles:</strong><br><br>`;
                 
-                if (totalWatts <= 2000) {
-                    recommendation += `✅ <strong>EcoFlow Delta 3 ($${models2026["EcoFlow Delta 3"].price} USD)</strong> - 110V y 220V, ideal para necesidades básicas-medianas con equipos 220V<br>`;
-                }
-                if (totalWatts <= 3500) {
-                    recommendation += `✅ <strong>EcoFlow Delta Pro ($${models2026["EcoFlow Delta Pro"].price} USD)</strong> - 110V y 220V, alta capacidad para múltiples equipos 220V<br>`;
-                }
-                recommendation += `✅ <strong>EcoFlow Delta 3 Pro ($${models2026["EcoFlow Delta 3 Pro"].price} USD)</strong> - 110V y 220V, solución definitiva con garantía de 1 mes`;
+                const deltaProDuration = calculateDuration(models2026["EcoFlow Delta Pro"].capacity, totalWatts);
+                const delta3ProDuration = calculateDuration(models2026["EcoFlow Delta 3 Pro"].capacity, totalWatts);
                 
-                recommendation += `<br><br><span style="color: #dc2626;">⚠️ Los otros modelos (BLUETTI, Delta 2, Delta 2 Max, etc.) son SOLO 110V y NO funcionarán con tus equipos de 220V.</span>`;
+                recommendation += `✅ <strong>EcoFlow Delta Pro ($${models2026["EcoFlow Delta Pro"].price} USD)</strong><br>`;
+                recommendation += `<em>Duración: ${deltaProDuration} • 110V/220V • 3600Wh</em><br><br>`;
+                
+                recommendation += `✅ <strong>EcoFlow Delta 3 Pro ($${models2026["EcoFlow Delta 3 Pro"].price} USD)</strong><br>`;
+                recommendation += `<em>Duración: ${delta3ProDuration} • 110V/220V • 4096Wh • Garantía 1 mes</em><br><br>`;
+                
+                recommendation += `<span style="color: #dc2626;">⚠️ Los demás modelos son SOLO 110V y NO funcionarán con equipos de 220V.</span>`;
             } else {
                 // Recomendación normal sin equipos 220V
                 if (totalWatts <= 300) {
-                    recommendation = 'BLUETTI ($395 USD) - 110V, perfecta para necesidades básicas y emergencias';
+                    const bluettiDuration = calculateDuration(models2026["BLUETTI"].capacity, totalWatts);
+                    const ampDuration = calculateDuration(models2026["Ampace Andes"].capacity, totalWatts);
+                    
+                    recommendation = `✅ <strong>BLUETTI ($${models2026["BLUETTI"].price} USD)</strong><br>`;
+                    recommendation += `<em>Duración: ${bluettiDuration} • 238Wh • Ideal para emergencias</em><br><br>`;
+                    recommendation += `💡 <strong>Alternativa:</strong> Ampace Andes ($${models2026["Ampace Andes"].price} USD) - ${ampDuration} de duración`;
                 } else if (totalWatts <= 600) {
-                    recommendation = 'Ampace Andes ($460/$530 USD) - 110V, mejor relación calidad-precio para hogares pequeños';
+                    const ampDuration = calculateDuration(models2026["Ampace Andes"].capacity, totalWatts);
+                    const delta2Duration = calculateDuration(models2026["EcoFlow Delta 2"].capacity, totalWatts);
+                    
+                    recommendation = `✅ <strong>Ampace Andes ($${models2026["Ampace Andes"].price} USD)</strong><br>`;
+                    recommendation += `<em>Duración: ${ampDuration} • 600Wh • Mejor relación calidad-precio</em><br><br>`;
+                    recommendation += `💡 <strong>Recomendado:</strong> EcoFlow Delta 2 ($${models2026["EcoFlow Delta 2"].price} USD) - ${delta2Duration} de duración`;
                 } else if (totalWatts <= 1200) {
-                    recommendation = 'EcoFlow Delta 2 ($690 USD) o BLUETTI AC180 ($710 USD) - Ambos 110V, para hogares medianos';
+                    const delta2Duration = calculateDuration(models2026["EcoFlow Delta 2"].capacity, totalWatts);
+                    const ac180Duration = calculateDuration(models2026["BLUETTI AC180"].capacity, totalWatts);
+                    
+                    recommendation = `✅ <strong>EcoFlow Delta 2 ($${models2026["EcoFlow Delta 2"].price} USD)</strong><br>`;
+                    recommendation += `<em>Duración: ${delta2Duration} • 1024Wh • Potencia para hogar completo</em><br><br>`;
+                    recommendation += `💡 <strong>Otra opción:</strong> BLUETTI AC180 ($${models2026["BLUETTI AC180"].price} USD) - ${ac180Duration} de duración`;
                 } else if (totalWatts <= 2000) {
-                    recommendation = 'EcoFlow Delta 3 ($830 USD) - 110V y 220V, futura compatibilidad con equipos 220V';
+                    const delta2MaxDuration = calculateDuration(models2026["EcoFlow Delta 2 Max"].capacity, totalWatts);
+                    
+                    recommendation = `✅ <strong>EcoFlow Delta 2 Max ($${models2026["EcoFlow Delta 2 Max"].price} USD)</strong><br>`;
+                    recommendation += `<em>Duración: ${delta2MaxDuration} • 2048Wh • Alta capacidad para necesidades intensivas</em><br><br>`;
+                    recommendation += `💡 <strong>Para futuro:</strong> Considera modelos 110V/220V si planeas usar equipos de 220V`;
                 } else if (totalWatts <= 3500) {
-                    recommendation = 'EcoFlow Delta 2 Max ($1230 USD) - 110V o EcoFlow Delta Pro ($1200 USD) - 110V y 220V';
+                    const deltaProDuration = calculateDuration(models2026["EcoFlow Delta Pro"].capacity, totalWatts);
+                    
+                    recommendation = `✅ <strong>EcoFlow Delta Pro ($${models2026["EcoFlow Delta Pro"].price} USD)</strong><br>`;
+                    recommendation += `<em>Duración: ${deltaProDuration} • 3600Wh • 110V/220V • Máxima versatilidad</em><br><br>`;
+                    recommendation += `⭐ <strong>Ventaja:</strong> Compatible con todos los equipos, ideal para crecimiento futuro`;
                 } else {
-                    recommendation = 'EcoFlow Delta 3 Pro ($2760 USD) - 110V y 220V, máxima capacidad y garantía de 1 mes';
+                    const delta3ProDuration = calculateDuration(models2026["EcoFlow Delta 3 Pro"].capacity, totalWatts);
+                    
+                    recommendation = `✅ <strong>EcoFlow Delta 3 Pro ($${models2026["EcoFlow Delta 3 Pro"].price} USD)</strong><br>`;
+                    recommendation += `<em>Duración: ${delta3ProDuration} • 4096Wh • 110V/220V • Garantía 1 mes</em><br><br>`;
+                    recommendation += `⭐ <strong>Solución definitiva:</strong> Máxima potencia, compatible con todo, ideal para negocios y hogares grandes`;
                 }
             }
             
-            document.getElementById('recommendation').innerHTML = recommendation;
-            
-            // Actualizar enlace WhatsApp con info de voltaje
-            const whatsappLink = document.getElementById('whatsappResultsLink');
+            recommendationElement.innerHTML = recommendation;
+        }
+        
+        // Actualizar enlace WhatsApp
+        const whatsappLink = document.getElementById('whatsappResultsLink');
+        if (whatsappLink) {
             const deviceList = selectedDevices.map(d => {
                 return `• ${d.icon} ${d.name}: ${d.watts}W (${d.voltage})`;
             }).join('\n');
             
-            let resultsSummary = "🚨 RESULTADOS CALCULADORA POWER SOLUTIONS 2026 🚨\n\n";
+            let resultsSummary = "⚡ RESULTADOS CALCULADORA POWER SOLUTIONS 2026 ⚡\n\n";
             resultsSummary += `Consumo total: ${totalWatts}W\n`;
-            resultsSummary += `Equipos 220V detectados: ${has220VEquipment ? 'SÍ ⚡' : 'No'}\n\n`;
+            resultsSummary += `Equipos 220V: ${has220VEquipment ? 'SÍ ⚡' : 'No'}\n\n`;
             
-            resultsSummary += "Duración estimada:\n";
+            resultsSummary += "📊 DURACIÓN ESTIMADA:\n";
             
-            // Mostrar solo modelos compatibles si hay 220V
             if (has220VEquipment) {
-                resultsSummary += "MODELOS COMPATIBLES CON 220V:\n";
-                const compatibleModels = ["EcoFlow Delta 3", "EcoFlow Delta Pro", "EcoFlow Delta 3 Pro"];
-                compatibleModels.forEach(model => {
-                    const modelInfo = models2026[model];
-                    if (modelInfo) {
-                        resultsSummary += `• ${model} ($${modelInfo.price} USD): ${calculateDuration(modelInfo.capacity, totalWatts)} - ${modelInfo.voltage}\n`;
-                    }
-                });
-                resultsSummary += "\n🚫 MODELOS NO COMPATIBLES (solo 110V):\n";
-                resultsSummary += "• BLUETTI, Ampace Andes, EcoFlow Delta 2, BLUETTI AC180, Delta 2 Max, Delta 3 Classic\n";
+                resultsSummary += `• EcoFlow Delta Pro: ${calculateDuration(models2026["EcoFlow Delta Pro"].capacity, totalWatts)}\n`;
+                resultsSummary += `• EcoFlow Delta 3 Pro: ${calculateDuration(models2026["EcoFlow Delta 3 Pro"].capacity, totalWatts)}\n`;
             } else {
-                resultsSummary += `• BLUETTI: ${calculateDuration(models2026["BLUETTI"].capacity, totalWatts)} - 110V\n`;
-                resultsSummary += `• EcoFlow Delta 2: ${calculateDuration(models2026["EcoFlow Delta 2"].capacity, totalWatts)} - 110V\n`;
-                resultsSummary += `• EcoFlow Delta 3: ${calculateDuration(models2026["EcoFlow Delta 3"].capacity, totalWatts)} - 110V y 220V\n`;
-                resultsSummary += `• EcoFlow Delta 3 Pro: ${calculateDuration(models2026["EcoFlow Delta 3 Pro"].capacity, totalWatts)} - 110V y 220V\n`;
+                if (totalWatts <= 300) {
+                    resultsSummary += `• BLUETTI: ${calculateDuration(models2026["BLUETTI"].capacity, totalWatts)}\n`;
+                    resultsSummary += `• Ampace Andes: ${calculateDuration(models2026["Ampace Andes"].capacity, totalWatts)}\n`;
+                } else if (totalWatts <= 1200) {
+                    resultsSummary += `• EcoFlow Delta 2: ${calculateDuration(models2026["EcoFlow Delta 2"].capacity, totalWatts)}\n`;
+                    resultsSummary += `• BLUETTI AC180: ${calculateDuration(models2026["BLUETTI AC180"].capacity, totalWatts)}\n`;
+                } else {
+                    resultsSummary += `• EcoFlow Delta 2 Max: ${calculateDuration(models2026["EcoFlow Delta 2 Max"].capacity, totalWatts)}\n`;
+                    resultsSummary += `• EcoFlow Delta 3 Pro: ${calculateDuration(models2026["EcoFlow Delta 3 Pro"].capacity, totalWatts)}\n`;
+                }
             }
             
-            resultsSummary += `\n${recommendation.replace(/<br>/g, '\n').replace(/<[^>]*>/g, '')}\n\n`;
-            resultsSummary += "EQUIPOS SELECCIONADOS:\n" + deviceList;
+            const cleanRecommendation = recommendationElement ? 
+                recommendationElement.innerHTML.replace(/<br>/g, '\n')
+                                              .replace(/<[^>]*>/g, '')
+                                              .replace(/✅/g, '✓')
+                                              .replace(/💡/g, '💡')
+                                              .replace(/⭐/g, '⭐')
+                                              .replace(/🚨/g, '⚠️') : '';
             
-            const message = `¡Hola Power Solutions 2026! \n\n${resultsSummary}\n\n¿Podemos coordinar entrega en La Habana?`;
+            resultsSummary += `\n💡 RECOMENDACIÓN:\n${cleanRecommendation}\n\n`;
+            resultsSummary += "📱 EQUIPOS SELECCIONADOS:\n" + deviceList;
+            
+            const message = `¡Hola Power Solutions 2026! Necesito asesoría:\n\n${resultsSummary}\n\n¿Podemos coordinar?`;
             whatsappLink.href = `https://wa.me/56595366?text=${encodeURIComponent(message)}`;
             
-            // Cambiar texto del botón si hay 220V
             if (has220VEquipment) {
                 whatsappLink.innerHTML = '⚡ CONSULTAR MODELOS COMPATIBLES CON 220V';
                 whatsappLink.style.background = '#ff6b00';
@@ -1656,26 +1723,6 @@
                 whatsappLink.innerHTML = '💬 Consultar por WhatsApp con mis resultados';
                 whatsappLink.style.background = '#25D366';
             }
-        } else {
-            // Resetear todos los valores a 0
-            Object.keys(models2026).forEach(modelName => {
-                const elementId = `result${modelName.replace(/\s+/g, '').replace(/-/g, '')}`;
-                const element = document.getElementById(elementId);
-                if (element) {
-                    element.innerHTML = '0h';
-                    element.parentElement.style.background = '';
-                    element.parentElement.style.borderLeft = '';
-                    element.parentElement.style.padding = '0.9rem 0';
-                    element.parentElement.style.opacity = '1';
-                }
-            });
-            
-            // Restaurar botón WhatsApp
-            const whatsappLink = document.getElementById('whatsappResultsLink');
-            whatsappLink.innerHTML = '💬 Consultar por WhatsApp con mis resultados';
-            whatsappLink.style.background = '#25D366';
-            
-            document.getElementById('recommendation').innerHTML = 'Agrega equipos para obtener recomendación personalizada';
         }
     }
     
@@ -1683,7 +1730,6 @@
     window.addEventListener('load', function() {
         console.log('✅ Página Power Solutions 2026 completamente cargada');
         
-        // Prevenir clics accidentales en móviles
         document.querySelectorAll('button, a').forEach(element => {
             element.addEventListener('touchstart', function() {
                 this.style.transform = 'scale(0.98)';
